@@ -1,0 +1,330 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Content Generator | Affiliate Pro AI{% endblock %}
+
+{% block extra_css%}
+    <link rel="stylesheet" href="{% static 'css/content_generator_affiliate_pro_ai.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/content_generator_affiliate_pro_ai.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <!-- Main Content Area -->
+    <main class="ml-[280px] p-8 max-w-[1600px]">
+        <div class="flex flex-col gap-2 mb-8">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Content Generator</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Transform your product data into
+                high-converting marketing assets using advanced AI models.</p>
+        </div>
+        <!-- Editor Layout (Bento Style) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Panel: Input Configuration -->
+            <section class="lg:col-span-4 flex flex-col gap-6">
+                <div
+                    class="bg-white rounded-[20px] p-6 shadow-[0_10px_15px_-3px_rgba(79,70,229,0.05)] border border-outline-variant/30">
+                    <h3 class="font-title-lg text-title-lg mb-6 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+                        Configuration
+                    </h3>
+                    <form method="POST" action="{% url 'content:generate_content' %}" id="contentForm">
+                        {% csrf_token %}
+                        <div class="space-y-6">
+
+                            <!-- Product Selection -->
+                            <div class="flex flex-col gap-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant">
+                                    Select Product
+                                </label>
+
+                                <select name="product_id" required
+                                    class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3">
+
+                                    {% for product in product_list %}
+                                    <option value="{{ product.id }}">
+                                        {{ product.name }}
+                                    </option>
+                                    {% endfor %}
+
+                                </select>
+                            </div>
+
+                            <!-- Content Type -->
+                            <div class="grid grid-cols-2 gap-3">
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content_type" value="review" class="peer hidden" checked>
+                                    <div class="border rounded-xl p-4 transition-all
+                    peer-checked:border-blue-600
+                    peer-checked:bg-blue-50
+                    peer-checked:text-blue-700">
+                                        ⭐ Product Review
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content_type" value="pinterest" class="peer hidden">
+                                    <div class="border rounded-xl p-4 transition-all
+                    peer-checked:border-blue-600
+                    peer-checked:bg-blue-50
+                    peer-checked:text-blue-700">
+                                        📌 Pinterest Pin
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content_type" value="article" class="peer hidden">
+                                    <div class="border rounded-xl p-4 transition-all
+                    peer-checked:border-blue-600
+                    peer-checked:bg-blue-50
+                    peer-checked:text-blue-700">
+                                        📝 SEO Article
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="content_type" value="email" class="peer hidden">
+                                    <div class="border rounded-xl p-4 transition-all
+                    peer-checked:border-blue-600
+                    peer-checked:bg-blue-50
+                    peer-checked:text-blue-700">
+                                        📧 Email Sequence
+                                    </div>
+                                </label>
+
+                            </div>
+                            <!-- Prompt -->
+                            <div class="flex flex-col gap-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant">
+                                    Keywords & Context
+                                </label>
+
+                                <textarea name="prompt" rows="5" required
+                                    class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl px-4 py-3"
+                                    placeholder="Enter key features, target audience, or specific tone instructions..."></textarea>
+                            </div>
+
+                            <!-- Submit -->
+                            <button type="submit" id="generateBtn"
+                                class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-bold">
+
+                                <span class="material-symbols-outlined">
+                                    bolt
+                                </span>
+
+                                Generate Content
+
+                            </button>
+
+                        </div>
+                    </form>
+                    <!-- Credit Usage Card -->
+                    <div
+                        class="bg-surface-container-high rounded-[20px] p-6 border border-outline-variant/20 overflow-hidden relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -mr-16 -mt-16 blur-2xl">
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface-variant mb-1">Estimated usage</p>
+                        <p class="font-headline-md text-headline-md font-bold text-primary">12 Credits</p>
+                        <div
+                            class="mt-4 flex items-center justify-between text-xs font-bold text-on-surface-variant uppercase tracking-wider">
+                            <span>Current Plan</span>
+                            <span class="text-secondary">Premium</span>
+                        </div>
+                    </div>
+            </section>
+            <!-- Right Panel: Output Editor -->
+            <section class="lg:col-span-8 flex flex-col gap-6">
+                <div
+                    class="ai-mesh-border rounded-[24px] bg-white shadow-xl flex flex-col h-full min-h-[720px] overflow-hidden">
+                    <!-- Toolbar -->
+                    <div
+                        class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/30 bg-surface-container-lowest">
+                        <div class="flex items-center gap-4">
+                            <span
+                                class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-sm text-label-sm">DRAFT
+                                #012</span>
+                            <span class="text-on-surface-variant/40">|</span>
+                            <div class="flex items-center gap-2">
+                                <button
+                                    class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors"><span
+                                        class="material-symbols-outlined"
+                                        data-icon="format_bold">format_bold</span></button>
+                                <button
+                                    class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors"><span
+                                        class="material-symbols-outlined"
+                                        data-icon="format_italic">format_italic</span></button>
+                                <button
+                                    class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors"><span
+                                        class="material-symbols-outlined"
+                                        data-icon="format_list_bulleted">format_list_bulleted</span></button>
+                                <button
+                                    class="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors"><span
+                                        class="material-symbols-outlined" data-icon="link">link</span></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-container text-on-surface-variant font-label-md transition-all">
+                                <span class="material-symbols-outlined text-[20px]" data-icon="refresh">refresh</span>
+                                Regenerate
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Editor Canvas -->
+                    <div class="flex-1 relative bg-white">
+
+                        <div id="loadingOverlay"
+                            class="absolute inset-0 bg-white/80 backdrop-blur-sm z-20 hidden flex-col items-center justify-center gap-4">
+
+                            <div class="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin">
+                            </div>
+
+                            <p class="text-xl text-blue-600">
+                                AI is thinking...
+                            </p>
+                        </div>
+
+                        <div id="editorContent" class="prose max-w-none h-[650px] overflow-y-auto p-10">
+
+                            <div class="text-center py-20 text-gray-500">
+
+                                <span class="material-symbols-outlined text-6xl">
+                                    auto_awesome
+                                </span>
+
+                                <h3 class="text-xl font-semibold mt-4">
+                                    AI Generated Content Will Appear Here
+                                </h3>
+
+                                <p class="mt-2">
+                                    Fill the form and click Generate Content
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- Footer Actions -->
+                    <div
+                        class="px-8 py-6 border-t border-outline-variant/30 bg-surface-container-low flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Estimated
+                                Read Time: 4 mins</p>
+                            <span class="text-on-surface-variant/40">|</span>
+                            <p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">Word Count:
+                                428</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button
+                                class="flex items-center gap-2 px-6 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant font-bold hover:bg-white transition-all">
+                                <span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                                Copy
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-6 py-2.5 rounded-xl border border-outline-variant text-on-surface-variant font-bold hover:bg-white transition-all">
+                                <span class="material-symbols-outlined" data-icon="save">save</span>
+                                Save
+                            </button>
+                            <button
+                                class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-on-surface text-white font-bold hover:opacity-90 active:scale-95 transition-all">
+                                <span class="material-symbols-outlined" data-icon="download">download</span>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <style>
+        #editorContent::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #editorContent::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        #editorContent::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 20px;
+        }
+
+        #editorContent::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+    <!-- Micro-interactions Script -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("contentForm");
+            const editorContent = document.getElementById("editorContent");
+            const loadingOverlay = document.getElementById("loadingOverlay");
+
+            form.addEventListener("submit", async function (e) {
+
+                e.preventDefault();
+
+                loadingOverlay.classList.remove("hidden");
+
+                try {
+
+                    const formData = new FormData(form);
+
+                    const response = await fetch(
+                        "{% url 'content:generate_content' %}",
+                        {
+                            method: "POST",
+                            body: formData,
+                            headers: {
+                                "X-Requested-With": "XMLHttpRequest"
+                            }
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (data.success) {
+
+                        editorContent.innerHTML = `
+                    <div class="prose max-w-none">
+                        ${marked.parse(data.content)}
+                    </div>
+                `;
+
+                    } else {
+
+                        editorContent.innerHTML = `
+                    <div class="text-red-500">
+                        ${data.error}
+                    </div>
+                `;
+                    }
+
+                } catch (error) {
+
+                    editorContent.innerHTML = `
+                <div class="text-red-500">
+                    ${error}
+                </div>
+            `;
+                }
+
+                loadingOverlay.classList.add("hidden");
+
+            });
+
+        });
+        editorContent.innerHTML = marked.parse(data.content);
+
+        editorContent.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    </script>
+{% endblock %}

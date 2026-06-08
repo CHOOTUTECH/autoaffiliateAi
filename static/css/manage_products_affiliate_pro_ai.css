@@ -1,0 +1,51 @@
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-border {
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .ai-border-glow {
+            position: relative;
+        }
+
+        .ai-border-glow::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #4F46E5, #8B5CF6, #4F46E5);
+            background-size: 200% 200%;
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: moveGradient 4s linear infinite;
+        }
+
+        .ai-border-glow:hover::after {
+            opacity: 0.2;
+        }
+
+        @keyframes moveGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            background-color: rgba(21, 28, 39, 0.4);
+        }
+    
+  

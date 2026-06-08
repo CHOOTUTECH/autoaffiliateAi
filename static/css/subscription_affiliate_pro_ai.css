@@ -1,0 +1,54 @@
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.05);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .ai-mesh-border {
+            position: relative;
+            border: 1px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .ai-mesh-border::after {
+            position: absolute;
+            top: -1px;
+            bottom: -1px;
+            left: -1px;
+            right: -1px;
+            background: linear-gradient(45deg, #4F46E5, #8B5CF6, #4F46E5);
+            background-size: 200% 200%;
+            content: '';
+            z-index: -1;
+            border-radius: 20px;
+            animation: mesh-flow 4s linear infinite;
+        }
+
+        @keyframes mesh-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }

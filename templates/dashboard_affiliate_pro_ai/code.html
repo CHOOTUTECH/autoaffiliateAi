@@ -1,0 +1,364 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Affiliate Pro AI{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+
+    <!-- Main Content Wrapper -->
+    <div class="ml-[280px] min-h-screen flex flex-col">
+        <!-- Top Navigation Bar -->
+        <!-- Main Canvas -->
+        <main class="p-8 max-w-[1440px] mx-auto w-full">
+            <!-- Hero Section -->
+            <section
+                class="mb-section-gap relative overflow-hidden rounded-[32px] p-10 bg-gradient-to-br from-primary-container to-secondary flex justify-between items-center text-on-primary shadow-xl">
+                <div class="relative z-10 max-w-2xl">
+                    <h2 class="font-display-lg text-display-lg mb-2">Welcome Back, Alex</h2>
+                    <p class="font-body-lg text-body-lg opacity-90">Manage your affiliate marketing content with AI and
+                        watch your conversion rates soar. You have 42 new mentions since your last visit.</p>
+                    <div class="mt-8 flex gap-4">
+                        <button
+                            class="bg-white text-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:shadow-lg transition-all active:scale-95">
+                            <span class="material-symbols-outlined" data-icon="add">add</span>
+                            Create New Campaign
+                        </button>
+                        <button
+                            class="bg-primary/20 backdrop-blur-md border border-white/30 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-primary/30 transition-all active:scale-95">
+                            <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                            View Reports
+                        </button>
+                    </div>
+                </div>
+                <div class="absolute right-[-5%] top-[-20%] opacity-20 pointer-events-none">
+                    <span class="material-symbols-outlined text-[320px]" data-icon="auto_awesome"
+                        style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                </div>
+            </section>
+            <!-- Statistics Bento Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-section-gap">
+                <!-- Credits Remaining -->
+                <div class="glass-card p-6 rounded-[20px] relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 rounded-xl bg-primary/10 text-primary">
+                            <span class="material-symbols-outlined" data-icon="token">token</span>
+                        </div>
+                        <span
+                            class="text-label-sm font-label-sm text-secondary font-bold bg-secondary/10 px-2 py-1 rounded-md">+12%</span>
+                    </div>
+                    <p class="text-on-surface-variant font-label-md text-label-md">Credits Remaining</p>
+                    <h3 class="font-headline-lg text-headline-lg text-on-surface">1,240</h3>
+                    <div class="mt-4 w-full bg-surface-container-highest rounded-full h-1.5">
+                        <div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+                    </div>
+                </div>
+                <!-- Generated Content -->
+                <div class="glass-card p-6 rounded-[20px] relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 rounded-xl bg-secondary/10 text-secondary">
+                            <span class="material-symbols-outlined" data-icon="article">article</span>
+                        </div>
+                        <span
+                            class="text-label-sm font-label-sm text-secondary font-bold bg-secondary/10 px-2 py-1 rounded-md">+24%</span>
+                    </div>
+                    <p class="text-on-surface-variant font-label-md text-label-md">Generated Content</p>
+                    <h3 class="font-headline-lg text-headline-lg text-on-surface">342</h3>
+                    <p class="text-label-sm font-label-sm text-on-surface-variant mt-2">Total assets created</p>
+                </div>
+                <!-- Current Plan -->
+                <div class="glass-card p-6 rounded-[20px] relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 rounded-xl bg-tertiary/10 text-tertiary">
+                            <span class="material-symbols-outlined" data-icon="verified">verified</span>
+                        </div>
+                        <span
+                            class="text-label-sm font-label-sm text-tertiary font-bold bg-tertiary/10 px-2 py-1 rounded-md">PRO</span>
+                    </div>
+                    <p class="text-on-surface-variant font-label-md text-label-md">Current Plan</p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Premium Elite</h3>
+                    <button class="text-primary font-label-sm text-label-sm font-bold mt-2 hover:underline">Manage
+                        Subscription</button>
+                </div>
+                <!-- Subscription Expiry -->
+                <div class="glass-card p-6 rounded-[20px] relative overflow-hidden group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 rounded-xl bg-error/10 text-error">
+                            <span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+                        </div>
+                    </div>
+                    <p class="text-on-surface-variant font-label-md text-label-md">Next Renewal</p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Oct 24, 2024</h3>
+                    <p class="text-label-sm font-label-sm text-on-surface-variant mt-2">Auto-renew enabled</p>
+                </div>
+            </section>
+            <!-- Secondary Content: Trends & Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                <!-- Generation Trends Chart Area -->
+                <div class="lg:col-span-2 glass-card p-8 rounded-[24px]">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-on-surface">Generation Trends</h4>
+                            <p class="text-on-surface-variant font-body-sm text-body-sm">AI output volume over the last
+                                30 days</p>
+                        </div>
+                        <select
+                            class="bg-surface border border-outline-variant/30 rounded-lg py-1.5 px-3 text-label-md font-label-md outline-none">
+                            <option>Last 30 Days</option>
+                            <option>Last 7 Days</option>
+                        </select>
+                    </div>
+                    <div class="relative h-64 w-full flex items-end justify-between gap-2 px-4">
+                        <!-- Mock Bars for visual trend -->
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 45%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 60%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 35%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 80%"></div>
+                        <div class="w-full bg-primary/40 rounded-t-lg transition-all hover:bg-primary/60"
+                            style="height: 95%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 55%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 40%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 65%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 50%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 85%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 70%"></div>
+                        <div class="w-full bg-primary/10 rounded-t-lg transition-all hover:bg-primary/30"
+                            style="height: 45%"></div>
+                    </div>
+                    <div class="flex justify-between mt-4 text-label-sm font-label-sm text-on-surface-variant px-4">
+                        <span>Sept 24</span>
+                        <span>Oct 04</span>
+                        <span>Oct 14</span>
+                        <span>Today</span>
+                    </div>
+                </div>
+                <!-- Recent Activity List -->
+                <div class="glass-card rounded-[24px] flex flex-col">
+                    <div class="p-6 border-b border-outline-variant/20">
+                        <h4 class="font-title-lg text-title-lg text-on-surface">Recent Activity</h4>
+                    </div>
+                    <div class="flex-grow overflow-y-auto custom-scrollbar p-6 space-y-6 max-h-[400px]">
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-[20px]"
+                                    data-icon="bolt">bolt</span>
+                            </div>
+                            <div>
+                                <p class="text-body-sm font-body-sm text-on-surface"><span class="font-bold">Affiliate
+                                        Ad Copy</span> generated for "ZenGlow Skincare"</p>
+                                <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">2 mins ago</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-[20px]"
+                                    data-icon="inventory">inventory</span>
+                            </div>
+                            <div>
+                                <p class="text-body-sm font-body-sm text-on-surface"><span class="font-bold">New
+                                        Product</span> "Eco-Travel Kit" added to tracking</p>
+                                <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">45 mins ago</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-tertiary text-[20px]"
+                                    data-icon="share">share</span>
+                            </div>
+                            <div>
+                                <p class="text-body-sm font-body-sm text-on-surface"><span class="font-bold">Instagram
+                                        Reel Script</span> exported to Dropbox</p>
+                                <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">3 hours ago</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-[20px]"
+                                    data-icon="auto_fix_high">auto_fix_high</span>
+                            </div>
+                            <div>
+                                <p class="text-body-sm font-body-sm text-on-surface"><span class="font-bold">Bulk
+                                        Rewrite</span> completed for 12 blog posts</p>
+                                <p class="text-label-sm font-label-sm text-on-surface-variant mt-1">5 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-outline-variant/20 text-center">
+                        <button class="text-primary font-label-md text-label-md font-bold hover:underline">View All
+                            Activity</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Featured Affiliate Products Section (Grid) -->
+            <section class="mt-section-gap">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface">Trending Affiliate Products</h4>
+                        <p class="text-on-surface-variant font-body-sm text-body-sm">AI-analyzed high conversion
+                            opportunities for your niche</p>
+                    </div>
+                    <button
+                        class="text-primary font-label-md text-label-md font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                        Explore Market
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Product Card 1 -->
+                    <div
+                        class="glass-card group p-0 rounded-[20px] overflow-hidden hover:border-primary/20 transition-all cursor-pointer">
+                        <div class="relative h-48">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A professional high-key studio photograph of a vibrant orange athletic shoe. The lighting is crisp and clean, reflecting off the smooth textures of the footwear. Set against a minimal, soft gray background to emphasize a modern light-mode aesthetic. The composition is dynamic, showing the product in a high-quality retail presentation style with subtle shadows."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYziWQcFnmiQLHYLYGXFi9zs_1a32I5aHpWgNn1PpW7C-ujYJusBoSPNP36nqqx0AqmFoHoAHcCOKunEGYS7w6SidHbppEvvk9y4F2IJqhfzNulZ7so9skG9odxLztWIFCUV2YKrPqCoOrfYJt9Fx9Ovof6EYfdlD1okVurflkOBpyXtVVUrDtPARWjxdnvHjXItlQY3vSGpn7Kyd5nDElGXfQ7UN0vbTSLt690wLga1GlZm61mq2rm8NH9TielbM9T4gr-mO95aY" />
+                            <div
+                                class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]"
+                                    data-icon="trending_up">trending_up</span>
+                                4.8% Conv.
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h5 class="font-title-lg text-title-lg text-on-surface">AeroStride Pro 2</h5>
+                                <span class="text-on-surface-variant font-bold">$129.00</span>
+                            </div>
+                            <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">Ultra-breathable
+                                performance sneakers with responsive cushioning for long-distance runners.</p>
+                            <div class="mt-6 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+                                <span class="text-label-md font-label-md text-secondary font-bold">30% Comm.</span>
+                                <button
+                                    class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-md text-label-md font-bold hover:bg-primary transition-all active:scale-95">Generate
+                                    Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div
+                        class="glass-card group p-0 rounded-[20px] overflow-hidden hover:border-primary/20 transition-all cursor-pointer">
+                        <div class="relative h-48">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A minimalist lifestyle photograph of an ergonomic silver laptop stand on a light wood desk. The scene is bright and airy with soft natural sunlight coming from a side window, casting long, gentle shadows. The aesthetic is clean and corporate, featuring a small green plant and a white mug in the periphery to create a productive home-office mood. Meticulous focus and clarity."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyT0cMkc0P7rzopZ8X8HH9xAfQ0KaLWZIpWZxTCSwqNFCKmFe5RSMSCU54gHs2QOhkc6cArmNQR_iSLy_gfBK774qvVicyoKcL8onjzUJI9tpizds3kx10AhIHNHA-Dg1vWu_5bgtWn5pE-kwQ_WRmdqHpNq9k2QBqW7y3o5Q18kK-dQTuSDRmhjnR32peT4olg-o6Z3qIDt5xkAWOr_hw6kELjaeStjpmXjyze3kz5z2iEw7CRlGAD4eXjtb66uCdcb7V8ArW45k" />
+                            <div
+                                class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-label-sm font-label-sm text-primary flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]"
+                                    data-icon="trending_up">trending_up</span>
+                                6.2% Conv.
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h5 class="font-title-lg text-title-lg text-on-surface">ErgoRise Desktop</h5>
+                                <span class="text-on-surface-variant font-bold">$85.00</span>
+                            </div>
+                            <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">Premium aluminum
+                                laptop stand designed for optimal posture and desk aesthetics.</p>
+                            <div class="mt-6 pt-6 border-t border-outline-variant/20 flex justify-between items-center">
+                                <span class="text-label-md font-label-md text-secondary font-bold">25% Comm.</span>
+                                <button
+                                    class="bg-primary-container text-on-primary-container px-4 py-2 rounded-lg font-label-md text-label-md font-bold hover:bg-primary transition-all active:scale-95">Generate
+                                    Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 (AI Insight Mesh) -->
+                    <div class="mesh-gradient-border group cursor-pointer hover:shadow-2xl transition-all h-full">
+                        <div class="bg-white rounded-[19px] p-6 h-full flex flex-col">
+                            <div class="flex items-center gap-2 text-primary mb-4">
+                                <span class="material-symbols-outlined" data-icon="auto_awesome"
+                                    style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                <span class="font-label-md text-label-md font-bold uppercase tracking-wider">AI
+                                    Recommendation</span>
+                            </div>
+                            <h5 class="font-headline-md text-headline-md text-on-surface mb-2">Smart Home Bundle</h5>
+                            <p class="text-body-sm font-body-sm text-on-surface-variant flex-grow">Our AI predicts a 15%
+                                spike in interest for home automation next month. Start preparing your affiliate content
+                                today to capitalize on the trend.</p>
+                            <div class="mt-8">
+                                <div class="flex -space-x-3 mb-4">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center overflow-hidden">
+                                        <img alt="User" class="w-full h-full object-cover"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQU30o8C6X0durEJfim2r8ntBDkwXWtx0EABTwxIIUfZXy5wamH1rNnJVR_QvBIz73IekoGmc2bCkrGnqnjaM3DjOcXLFPL8d7161R_S0xWZKBBrZ5NywikMlo3SpedDyMZFALDs1eAl_-wvmxbrTruGoZwHSvicVl6LXrkgs5T0Cxq80eS-o31oor6rmoAFi-BaJnxRQluZsrGZTpWnZAPVUe2GLf2itmoUlFpaa1oA4rKBcsz9euedSeR_3ChRWfPvPAU4LSLWA" />
+                                    </div>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center overflow-hidden">
+                                        <img alt="User" class="w-full h-full object-cover"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj3TJKiJTFJTj6fh6M4WWsrU86Po0np10nSULXPHWnuXO7X38S9hNqDE0TgXwBwoo2GlPr1bMSftQPViQTdOaDju2AdG2AB0osxKZQh40lNuzJyJFQHHxpOTPDzYX9l8C6P5qCF1z43J2FIq2PRlRS1sMJ_31PKABcH2vGdezMdFAhv8R4Bij4cb52OLKeevBeqK3kiUZN3ZuBrqkpHdZng8kSpsGCWME10iKbHlo0XeuIgRNJjXsuUjiglxPPDKIug0QRRcf18nQ" />
+                                    </div>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-surface-container-highest border-2 border-white flex items-center justify-center overflow-hidden">
+                                        <img alt="User" class="w-full h-full object-cover"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBom9DvyhoAlezivkvO794dhf3CyYATPMNWENaR1DY7DFbMU1gsa6-elgbWEPTSv1-6ONgdWCyFO04XYvSiYM3eryu5DCFztovXNMCJ2OneHTLqyUyLaznpkqO5NvOmQLh4Y5mqnvNRQYlLBuFIWfGIzyRC4OaJ0Z1Vp2Xx1_LN2qyz9dy0UHrnZZSJ1cXUlNs7LROc-qIJx2R4qmpLxs2h43lF0mne5fABLnMqAO3ocb39H7tJ7qiKCy1QYesc8J5xUlROT9XzzJg" />
+                                    </div>
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                                        +42
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full bg-primary text-on-primary px-4 py-3 rounded-xl font-bold hover:bg-primary-container transition-all active:scale-95">Unlock
+                                    Bundle Access</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Subtle Footer -->
+        <footer
+            class="mt-auto p-8 border-t border-outline-variant/20 flex justify-between items-center text-on-surface-variant">
+            <p class="font-label-sm text-label-sm">© 2024 Affiliate Pro AI. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Documentation</a>
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">API Status</a>
+                <a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Support</a>
+            </div>
+        </footer>
+    </div>
+    <!-- Floating Action Button -->
+    <button
+        class="fixed bottom-10 right-10 w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary text-white shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-95 z-50 group">
+        <span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+        <div
+            class="absolute right-20 bg-white text-on-surface px-4 py-2 rounded-lg shadow-lg font-label-md text-label-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+            Quick Content Generation
+        </div>
+    </button>
+    <script>
+        // Simple Interaction logic
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.95)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = '';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = '';
+            });
+        });
+    </script>
+{% endblock %}

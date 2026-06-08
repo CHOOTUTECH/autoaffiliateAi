@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.env/
+ENV/
+
+# Django local configuration and secrets
+.env
+local_settings.py
+
+# Databases (Keep your live data out of source control)
+*.sqlite3
+
+# Media and collected static files
+media/
+staticfiles/
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# OS and IDE specific files
+.DS_Store
+.vscode/
+.idea/

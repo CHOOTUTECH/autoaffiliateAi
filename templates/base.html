@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}Dashboard | Affiliate Pro AI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="{% static 'css/globle.css' %}" />
+
+
+    {% block extra_css %}{% endblock %}
+
+    {% block extra_js %}{% endblock %}
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- Side Navigation Bar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-[280px] bg-white/70 dark:bg-surface/70 backdrop-blur-xl border-r border-outline-variant/30 shadow-[0_10px_15px_-3px_rgba(79,70,229,0.05)] flex flex-col p-6 h-screen overflow-y-auto z-50">
+        <div class="mb-10">
+            <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Affiliate
+                Pro AI</h1>
+            <p class="text-on-surface-variant font-label-md text-label-md">Premium Marketer Tier</p>
+        </div>
+        <nav class="flex flex-col gap-2 flex-grow">
+            <!-- Active: Dashboard -->
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-bold shadow-md transition-transform active:scale-95"
+                href="{% url 'dashboard' %}">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="{% url 'content:manage_products' %}">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label-md text-label-md">Products</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="{% url 'content:content_generator' %}">
+                <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+                <span class="font-label-md text-label-md">Content Generator</span>
+            </a>
+           
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="{% url 'content:content_history' %}">
+                <span class="material-symbols-outlined" data-icon="history">history</span>
+                <span class="font-label-md text-label-md">Content History</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="payments">payments</span>
+                <span class="font-label-md text-label-md">Credit History</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="{% url 'subscriptions:subscriptions' %}">
+                <span class="material-symbols-outlined" data-icon="star">star</span>
+                <span class="font-label-md text-label-md">Subscription</span>
+            </a>
+        </nav>
+        <div class="mt-auto pt-6 border-t border-outline-variant/20 flex flex-col gap-2">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="person">person</span>
+                <span class="font-label-md text-label-md">Profile</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-highest/50 hover:text-on-surface transition-all duration-300"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="font-label-md text-label-md">Settings</span>
+            </a>
+        </div>
+    </aside>
+
+     <header
+        class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-white/70 dark:bg-on-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm z-40 flex justify-between items-center px-gutter">
+        <div class="flex items-center flex-1">
+            <div class="relative w-full max-w-md">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-[14px] focus:ring-2 focus:ring-primary/20 transition-all"
+                    placeholder="Search by product name..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <nav class="hidden lg:flex gap-6 items-center">
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Docs</a>
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Help</a>
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Community</a>
+            </nav>
+            <div class="h-6 w-px bg-outline-variant/30"></div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">apps</button>
+                <div
+                    class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/30 overflow-hidden">
+                    <img alt="User Profile" class="w-full h-full object-cover"
+                        data-alt="A high-quality professional studio portrait of a modern digital marketing expert with a friendly and approachable expression. The lighting is soft and flattering, emphasizing a clean and professional corporate aesthetic. The background is a minimalist, softly blurred office environment with cool blue and white tones that match the Affiliate Pro AI brand identity."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHu__x-3BckRcI6VWrKSURtwf1DB4ck66uOJGYjPuWmlxPG5acNfiqdWsCKlH6B00Wko4zIgPMjlxkRmVwaA6dJhnXuDoUQh-e8swd_rLAf41KusbCFixoqCtFiJnivLNOJQONw9QKshsW6wa3ntD6vFdnJp7WjnoIwSKSEZUvcUsRwJ4iZG4M5HsbPXVuFpo1pGoTffSN3T1SX41tpSS7GbTsDURhAXzH3-hz_PDrGlB6-AoJnnRxhfnKCfm11G4RHPCz4SMuTTo" />
+                </div>
+            </div>
+        </div>
+    </header>
+</body>
+{% block content %}
+
+{% endblock %}
+
+</html>

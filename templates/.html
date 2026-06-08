@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Your Gmail Inbox</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .email {
+            border: 1px solid #ccc;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+
+        .subject {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .sender {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Fetched Emails</h1>
+
+    <h1>My Gmail Emails</h1>
+
+    {% for email in emails %}
+    <div style="border:1px solid #ddd;padding:10px;margin:10px;">
+        {{ email.snippet }}
+    </div>
+    {% endfor %}
+</body>
+
+</html>

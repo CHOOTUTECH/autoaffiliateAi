@@ -1,0 +1,337 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Content History | Affiliate Pro AI{% endblock %}
+
+{% block extra_css%}
+    <link rel="stylesheet" href="{% static 'css/content_history_affiliate_pro_ai.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/content_history_affiliate_pro_ai.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <header
+        class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-white/70 dark:bg-on-surface/70 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm z-40 flex justify-between items-center px-gutter">
+        <div class="flex items-center flex-1">
+            <div class="relative w-full max-w-md">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                <input
+                    class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-[14px] focus:ring-2 focus:ring-primary/20 transition-all"
+                    placeholder="Search by product name..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <nav class="hidden lg:flex gap-6 items-center">
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Docs</a>
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Help</a>
+                <a class="text-on-surface-variant font-label-md text-[14px] hover:text-primary transition-all"
+                    href="#">Community</a>
+            </nav>
+            <div class="h-6 w-px bg-outline-variant/30"></div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+                <button
+                    class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">apps</button>
+                <div
+                    class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/30 overflow-hidden">
+                    <img alt="User Profile" class="w-full h-full object-cover"
+                        data-alt="A high-quality professional studio portrait of a modern digital marketing expert with a friendly and approachable expression. The lighting is soft and flattering, emphasizing a clean and professional corporate aesthetic. The background is a minimalist, softly blurred office environment with cool blue and white tones that match the Affiliate Pro AI brand identity."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHu__x-3BckRcI6VWrKSURtwf1DB4ck66uOJGYjPuWmlxPG5acNfiqdWsCKlH6B00Wko4zIgPMjlxkRmVwaA6dJhnXuDoUQh-e8swd_rLAf41KusbCFixoqCtFiJnivLNOJQONw9QKshsW6wa3ntD6vFdnJp7WjnoIwSKSEZUvcUsRwJ4iZG4M5HsbPXVuFpo1pGoTffSN3T1SX41tpSS7GbTsDURhAXzH3-hz_PDrGlB6-AoJnnRxhfnKCfm11G4RHPCz4SMuTTo" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="ml-[280px] pt-16 min-h-screen px-gutter pb-unit-xl">
+        <!-- Header Section -->
+        <section class="mt-unit-xl mb-unit-lg flex flex-col md:flex-row justify-between items-end gap-6">
+            <div class="max-w-2xl">
+                <h2 class="font-headline-lg text-[32px] font-bold text-on-background tracking-tight">Content History
+                </h2>
+                <p class="text-on-surface-variant text-[16px] mt-2">Review and manage all your AI-generated marketing
+                    assets. Monitor performance metrics and optimize your content strategy.</p>
+            </div>
+            <button
+                class="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-[20px] font-bold text-[14px] shadow-lg hover:shadow-xl transition-all flex items-center gap-2 active:scale-95">
+                <span class="material-symbols-outlined">add_circle</span>
+                New Project
+            </button>
+        </section>
+        <!-- Filter Bar -->
+        <section class="mb-unit-lg flex flex-wrap gap-2 items-center">
+            <button
+                class="px-5 py-2.5 rounded-full bg-primary text-on-primary text-[14px] font-semibold shadow-sm transition-all">All</button>
+            <button
+                class="px-5 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-[14px] font-medium hover:border-primary/50 hover:text-primary transition-all shadow-sm">Product
+                Reviews</button>
+            <button
+                class="px-5 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-[14px] font-medium hover:border-primary/50 hover:text-primary transition-all shadow-sm">Pinterest
+                Pins</button>
+            <button
+                class="px-5 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-[14px] font-medium hover:border-primary/50 hover:text-primary transition-all shadow-sm">SEO
+                Articles</button>
+            <button
+                class="px-5 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-[14px] font-medium hover:border-primary/50 hover:text-primary transition-all shadow-sm">Email
+                Sequences</button>
+            <button
+                class="px-5 py-2.5 rounded-full bg-white border border-outline-variant/30 text-on-surface-variant text-[14px] font-medium hover:border-primary/50 hover:text-primary transition-all shadow-sm">Landing
+                Pages</button>
+        </section>
+        <!-- Content Table Container -->
+        <div class="bg-white rounded-[20px] shadow-sm border border-outline-variant/30 overflow-hidden mb-unit-xl">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-surface-container-low/50">
+                        <th
+                            class="px-6 py-4 text-on-surface-variant font-semibold text-[14px] border-b border-outline-variant/20">
+                            Date</th>
+                        <th
+                            class="px-6 py-4 text-on-surface-variant font-semibold text-[14px] border-b border-outline-variant/20">
+                            Product</th>
+                        <th
+                            class="px-6 py-4 text-on-surface-variant font-semibold text-[14px] border-b border-outline-variant/20">
+                            Content Type</th>
+                        <th
+                            class="px-6 py-4 text-on-surface-variant font-semibold text-[14px] border-b border-outline-variant/20 text-center">
+                            Length</th>
+                        <th
+                            class="px-6 py-4 text-on-surface-variant font-semibold text-[14px] border-b border-outline-variant/20 text-right">
+                            Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/10">
+                    <!-- Row 1 -->
+                    <tr class="hover:bg-surface-container-low/30 transition-colors group">
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-on-surface font-semibold text-[14px]">Nov 15, 2023</span>
+                                <span class="text-on-surface-variant text-[12px]">10:45 AM</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-primary/5 flex items-center justify-center border border-primary/10">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">headset_mic</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-on-surface font-bold text-[14px]">Logitech G Pro X 2</span>
+                                    <span class="text-on-surface-variant text-[12px]">Amazon Affiliate</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <span
+                                class="px-3 py-1 rounded-full bg-secondary-container/20 text-on-secondary-container text-[12px] font-bold border border-secondary-container/30 uppercase tracking-wide">Product
+                                Review</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="text-on-surface-variant text-[14px]">1,240 words</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="View/Edit">
+                                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="Download">
+                                    <span class="material-symbols-outlined text-[20px]">download</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-error/10 hover:text-error transition-all"
+                                    title="Delete">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr class="hover:bg-surface-container-low/30 transition-colors group">
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-on-surface font-semibold text-[14px]">Nov 14, 2023</span>
+                                <span class="text-on-surface-variant text-[12px]">03:22 PM</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-tertiary/5 flex items-center justify-center border border-tertiary/10">
+                                    <span class="material-symbols-outlined text-tertiary text-[20px]">restaurant</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-on-surface font-bold text-[14px]">Ninja Air Fryer AF101</span>
+                                    <span class="text-on-surface-variant text-[12px]">Target Associates</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <span
+                                class="px-3 py-1 rounded-full bg-primary-fixed/30 text-on-primary-fixed-variant text-[12px] font-bold border border-primary-fixed/50 uppercase tracking-wide">Pinterest
+                                Pins</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="text-on-surface-variant text-[14px]">5 Graphics</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="View/Edit">
+                                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="Download">
+                                    <span class="material-symbols-outlined text-[20px]">download</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-error/10 hover:text-error transition-all"
+                                    title="Delete">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr class="hover:bg-surface-container-low/30 transition-colors group">
+                        <td class="px-6 py-5">
+                            <div class="flex flex-col">
+                                <span class="text-on-surface font-semibold text-[14px]">Nov 12, 2023</span>
+                                <span class="text-on-surface-variant text-[12px]">09:10 AM</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-secondary/5 flex items-center justify-center border border-secondary/10">
+                                    <span
+                                        class="material-symbols-outlined text-secondary text-[20px]">fitness_center</span>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="text-on-surface font-bold text-[14px]">Peloton Bike+</span>
+                                    <span class="text-on-surface-variant text-[12px]">ShareASale</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-5">
+                            <span
+                                class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[12px] font-bold border border-outline-variant/40 uppercase tracking-wide">SEO
+                                Articles</span>
+                        </td>
+                        <td class="px-6 py-5 text-center">
+                            <span class="text-on-surface-variant text-[14px]">2,850 words</span>
+                        </td>
+                        <td class="px-6 py-5 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="View/Edit">
+                                    <span class="material-symbols-outlined text-[20px]">edit</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all"
+                                    title="Download">
+                                    <span class="material-symbols-outlined text-[20px]">download</span>
+                                </button>
+                                <button
+                                    class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-error/10 hover:text-error transition-all"
+                                    title="Delete">
+                                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Empty State (Hidden for now, demoing content) -->
+        <section
+            class="hidden flex-col items-center justify-center py-24 text-center bg-white rounded-[20px] shadow-sm border border-outline-variant/30"
+            id="empty-state">
+            <div class="mesh-gradient-border p-[1px] mb-8">
+                <div class="mesh-gradient-content p-10 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-[64px]"
+                        style="font-variation-settings: 'wght' 200;">folder_off</span>
+                </div>
+            </div>
+            <h3 class="text-[24px] font-bold text-on-surface mb-2">No content generated yet</h3>
+            <p class="text-on-surface-variant max-w-sm mb-8">Ready to boost your affiliate earnings? Use our AI suite to
+                create high-converting marketing assets in seconds.</p>
+            <button
+                class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-on-primary rounded-[20px] font-bold text-[16px] shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-3">
+                <span class="material-symbols-outlined">auto_awesome</span>
+                Generate Your First Asset
+            </button>
+        </section>
+        <!-- Pagination (Simulated) -->
+        <div class="flex items-center justify-between mt-8">
+            <span class="text-on-surface-variant text-[14px]">Showing 1 to 3 of 12 entries</span>
+            <div class="flex items-center gap-2">
+                <button
+                    class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-white hover:text-primary transition-all">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button
+                    class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold flex items-center justify-center">1</button>
+                <button
+                    class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-white hover:text-primary transition-all">2</button>
+                <button
+                    class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-white hover:text-primary transition-all">3</button>
+                <button
+                    class="w-10 h-10 rounded-lg border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-white hover:text-primary transition-all">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Micro-interaction JS -->
+    <script>
+        // Tab Filtering simulation
+        const filterButtons = document.querySelectorAll('section button.rounded-full');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+                    b.classList.add('bg-white', 'text-on-surface-variant', 'font-medium', 'border', 'border-outline-variant/30');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+                btn.classList.remove('bg-white', 'text-on-surface-variant', 'font-medium', 'border', 'border-outline-variant/30');
+            });
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(term) ? '' : 'none';
+            });
+        });
+
+        // Floating Header effect on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+            }
+        });
+    </script>
+{% endblock %}
